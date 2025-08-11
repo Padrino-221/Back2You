@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost & Found Portal - Find What Matters</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                🔍 Lost & Found
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="showSection('home')">Home</a></li>
+                <li><a onclick="showSection('report-lost')">Report Lost</a></li>
+                <li><a onclick="showSection('report-found')">Report Found</a></li>
+                <li><a onclick="showSection('browse')">Browse Items</a></li>
+                <li><a onclick="showSection('admin')">Admin</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="container">
+                    <h1>Lost Something? Found Something?</h1>
+                    <p>Connect with your community to reunite lost items with their owners</p>
+                    
+                    <div class="search-container">
+                        <input type="text" class="search-bar" placeholder="Search for lost or found items..." id="quickSearch">
+                        <button class="search-btn" onclick="quickSearch()">🔍</button>
+                    </div>
+
+                    <div class="stats">
+                        <div class="stat-card">
+                            <div class="stat-number" id="totalItems">0</div>
+                            <div class="stat-label">Total Items</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="itemsReturned">0</div>
+                            <div class="stat-label">Items Returned</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="activeSearches">0</div>
+                            <div class="stat-label">Active Searches</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="action-cards">
+                    <div class="card" onclick="showSection('report-lost')">
+                        <div class="card-icon">😢</div>
+                        <h3>Report Lost Item</h3>
+                        <p>Lost something? Let the community know what you're looking for.</p>
+                        <button class="btn">Report Lost</button>
+                    </div>
+                    
+                    <div class="card" onclick="showSection('report-found')">
+                        <div class="card-icon">🎉</div>
+                        <h3>Report Found Item</h3>
+                        <p>Found something? Help return it to its rightful owner.</p>
+                        <button class="btn btn-secondary">Report Found</button>
+                    </div>
+                    
+                    <div class="card" onclick="showSection('browse')">
+                        <div class="card-icon">👀</div>
+                        <h3>Browse Items</h3>
+                        <p>Search through lost and found items in your area.</p>
+                        <button class="btn">Browse Items</button>
+                    </div>
+                </div>
+
+                <div class="category-icons">
+                    <div class="category-icon" onclick="filterByCategory('Electronics')">
+                        <div class="category-icon-symbol">📱</div>
+                        <div>Electronics</div>
+                    </div>
+                    <div class="category-icon" onclick="filterByCategory('Clothing')">
+                        <div class="category-icon-symbol">👕</div>
+                        <div>Clothing</div>
+                    </div>
+                    <div class="category-icon" onclick="filterByCategory('Documents')">
+                        <div class="category-icon-symbol">📄</div>
+                        <div>Documents</div>
+                    </div>
+                    <div class="category-icon" onclick="filterByCategory('Accessories')">
+                        <div class="category-icon-symbol">👜</div>
+                        <div>Accessories</div>
+                    </div>
+                    <div class="category-icon" onclick="filterByCategory('Keys')">
+                        <div class="category-icon-symbol">🔑</div>
+                        <div>Keys</div>
+                    </div>
+                    <div class="category-icon" onclick="filterByCategory('Other')">
+                        <div class="category-icon-symbol">❓</div>
+                        <div>Other</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report Lost Section -->
+        <section id="report-lost" class="section">
+            <div class="container">
+                <h2>Report a Lost Item</h2>
+                <div class="success-message" id="lostSuccess">Your lost item has been reported successfully!</div>
+                
+                <form id="lostItemForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lostItemName">Item Name *</label>
+                            <input type="text" id="lostItemName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lostCategory">Category *</label>
+                            <select id="lostCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Documents">Documents</option>
+                                <option value="Accessories">Accessories</option>
+                                <option value="Keys">Keys</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lostDescription">Description *</label>
+                        <textarea id="lostDescription" rows="4" placeholder="Provide detailed description including color, brand, size, etc." required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lostLocation">Last Seen Location *</label>
+                            <input type="text" id="lostLocation" placeholder="e.g., Student Center, Parking Lot B" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lostDate">Date Lost *</label>
+                            <input type="date" id="lostDate" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="lostContactEmail">Your Contact Email *</label>
+                            <input type="email" id="lostContactEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lostContactPhone">Your Contact Phone</label>
+                            <input type="tel" id="lostContactPhone">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lostReward">Reward Offered (Optional)</label>
+                        <input type="text" id="lostReward" placeholder="e.g., $50 reward">
+                    </div>
+                    
+                    <button type="submit" class="btn">Submit Lost Item Report</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Report Found Section -->
+        <section id="report-found" class="section">
+            <div class="container">
+                <h2>Report a Found Item</h2>
+                <div class="success-message" id="foundSuccess">Your found item has been reported successfully!</div>
+                
+                <form id="foundItemForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="foundItemName">Item Name *</label>
+                            <input type="text" id="foundItemName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="foundCategory">Category *</label>
+                            <select id="foundCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="Electronics">Electronics</option>
+                                <option value="Clothing">Clothing</option>
+                                <option value="Documents">Documents</option>
+                                <option value="Accessories">Accessories</option>
+                                <option value="Keys">Keys</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="foundDescription">Description *</label>
+                        <textarea id="foundDescription" rows="4" placeholder="Provide detailed description including color, brand, size, etc." required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="foundLocation">Found Location *</label>
+                            <input type="text" id="foundLocation" placeholder="e.g., Student Center, Parking Lot B" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="foundDate">Date Found *</label>
+                            <input type="date" id="foundDate" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="foundImage">Upload Image</label>
+                        <input type="file" id="foundImage" accept="image/*">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="foundContactEmail">Your Contact Email *</label>
+                            <input type="email" id="foundContactEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="foundContactPhone">Your Contact Phone</label>
+                            <input type="tel" id="foundContactPhone">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-secondary">Submit Found Item Report</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Browse Items Section -->
+        <section id="browse" class="section">
+            <div class="container">
+                <h2>Browse Lost & Found Items</h2>
+                
+                <div class="filters">
+                    <div class="form-group">
+                        <label for="filterCategory">Category</label>
+                        <select id="filterCategory" onchange="applyFilters()">
+                            <option value="">All Categories</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Clothing">Clothing</option>
+                            <option value="Documents">Documents</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Keys">Keys</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="filterType">Type</label>
+                        <select id="filterType" onchange="applyFilters()">
+                            <option value="">All Items</option>
+                            <option value="lost">Lost Items</option>
+                            <option value="found">Found Items</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="filterLocation">Location</label>
+                        <input type="text" id="filterLocation" placeholder="Filter by location" oninput="applyFilters()">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="filterKeywords">Keywords</label>
+                        <input type="text" id="filterKeywords" placeholder="Search keywords" oninput="applyFilters()">
+                    </div>
+                </div>
+                
+                <div class="items-grid" id="itemsGrid">
+                    <!-- Items will be populated here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard Section -->
+        <section id="admin" class="section">
+            <div class="container">
+                <h2>Admin Dashboard</h2>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="adminTotalLost">0</div>
+                        <div class="stat-label">Lost Items</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="adminTotalFound">0</div>
+                        <div class="stat-label">Found Items</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="adminTotalReturned">0</div>
+                        <div class="stat-label">Items Returned</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="adminPendingClaims">0</div>
+                        <div class="stat-label">Pending Claims</div>
+                    </div>
+                </div>
+                
+                <div class="admin-actions" style="margin: 2rem 0;">
+                    <button class="btn" onclick="generateReport()">Generate Report</button>
+                    <button class="btn" onclick="exportData()">Export Data</button>
+                    <button class="btn btn-secondary" onclick="clearOldItems()">Clear Old Items</button>
+                </div>
+                
+                <h3>Recent Activity</h3>
+                <div class="items-grid" id="adminItemsGrid">
+                    <!-- Admin items will be populated here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Claim Modal -->
+    <div id="claimModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeClaimModal()">&times;</span>
+            <h3>Claim This Item</h3>
+            <form id="claimForm">
+                <div class="form-group">
+                    <label for="claimReason">Why do you believe this item is yours? *</label>
+                    <textarea id="claimReason" rows="4" placeholder="Provide specific details about the item to verify ownership" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="claimEmail">Your Email *</label>
+                    <input type="email" id="claimEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="claimPhone">Your Phone</label>
+                    <input type="tel" id="claimPhone">
+                </div>
+                
+                <button type="submit" class="btn">Submit Claim</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
